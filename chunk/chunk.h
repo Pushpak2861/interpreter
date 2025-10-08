@@ -12,10 +12,14 @@ typedef enum{
 typedef struct{
     int count;
     int capacity;
-    int* lines;
     // now code has nothing but it can store blocks consisting of bits with each block being byte
     uint8_t* code; 
     ValueArray constants;
+
+    int* lines;
+    int lineCount;
+    int lineCapacity;
+    int* lineRuns; //stores how many bytes this line contains.
 }Chunk;
 
 void initChunk(Chunk* chunk);

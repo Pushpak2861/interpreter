@@ -17,10 +17,21 @@ static int simpleInstruction(const char* name , int offset){
 
 static int constantInstruction(const char* name , Chunk* chunk , int offset){
     uint8_t constantIndex = chunk->code[offset+1];
-    printf("%-16s %4d" , name , constantIndex);
+    printf("%16s %4d" , name , constantIndex);
     printValue(chunk->constants.value[constantIndex]);
     printf("\n");
     
+}
+
+static int getLine(Chunk* chunk , int InstructionIndex){
+    int offset = 0;
+    for(int i=0 ; i<chunk->lineCount;i++){
+        offset+=chunk->lineRuns[i];
+        if(InstructionIndex<offset){
+            return chunk->lines[i];
+        }
+    }
+    return -1;
 }
 
 int disassembleInstruction(Chunk* chunk , int offset){
@@ -30,7 +41,7 @@ int disassembleInstruction(Chunk* chunk , int offset){
         printf("   | ");
     }
     else{
-        printf("%4d" , offset);
+        printf("%4d" , getLine(chunk,offset));
     }
 
 
