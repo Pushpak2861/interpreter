@@ -1,10 +1,13 @@
 #include "common.h"
 #include "chunk/chunk.h"
 #include "debug/debug.h"
-
+#include "vm/vm.h"
 
 
 int main(int argc , char *argv[]){
+
+    initVM();
+
     Chunk chunk;
     initChunk(&chunk);
 
@@ -17,6 +20,8 @@ int main(int argc , char *argv[]){
     printf("completed writing chunk \n");
 
     disassembleChunk(&chunk , "test chunk");
+    interpret(&chunk);
+    freeVM();
     freeChunk(&chunk);
     printf("freed chunk \n");
     

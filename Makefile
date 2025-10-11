@@ -1,9 +1,9 @@
 
 all: final
 
-final: main.o chunk.o memory.o debug.o value.o
+final: main.o chunk.o memory.o debug.o value.o vm.o
 	@echo "linking complete"
-	@gcc main.o chunk.o memory.o debug.o value.o -o main
+	@gcc main.o chunk.o memory.o debug.o value.o vm.o -o main
 
 main.o: main.c common.h ./chunk/chunk.h ./debug/debug.h
 	@echo "Compiling main file"
@@ -24,6 +24,10 @@ debug.o: ./debug/debug.c ./debug/debug.h common.h ./chunk/chunk.h ./value/value.
 value.o: ./value/value.c ./value/value.h common.h ./memory/memory.h
 	@echo "compiling value file"
 	@gcc -c ./value/value.c
+
+vm.o: ./vm/vm.h common.h ./chunk/chunk.h 
+	@echo "compiling vm file"
+	@gcc -c ./vm/vm.c
 
 
 clean:
