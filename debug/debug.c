@@ -36,12 +36,13 @@ static int getLine(Chunk* chunk , int InstructionIndex){
 
 int disassembleInstruction(Chunk* chunk , int offset){
     printf("%04d " , offset); //padding ont the left with zeroes eg:- 000(offset->0) = 0000
-
-    if (offset>0 && chunk->lines[offset] == chunk->lines[offset-1]){
+    int line = getLine(chunk , offset);
+    int prev = offset>0?getLine(chunk , offset-1) : -1;
+    if (line == prev ){
         printf("   | ");
     }
     else{
-        printf("%4d" , getLine(chunk,offset));
+        printf("%4d" , line);
     }
 
 

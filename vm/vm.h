@@ -1,12 +1,18 @@
 #ifndef clox_vm_h
 #define clox_vm_h
 
+#define STACK_MAX 256
+
 #include "../common.h"
 #include "../chunk/chunk.h"
+#include "../value/value.h"
 
 typedef struct {
     Chunk* chunk;
     uint8_t* ip;
+    Value stack[STACK_MAX];
+    Value* stackTop;
+
 }VM;
 
 typedef enum{
@@ -19,6 +25,8 @@ extern VM vm;
 
 void initVM();
 InterpretResult interpret(Chunk* chunk);
+void push(Value value);
+Value pop();
 void freeVM();
 
 #endif

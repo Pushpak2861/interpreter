@@ -25,7 +25,7 @@ value.o: ./value/value.c ./value/value.h common.h ./memory/memory.h
 	@echo "compiling value file"
 	@gcc -c ./value/value.c
 
-vm.o: ./vm/vm.h common.h ./chunk/chunk.h 
+vm.o: ./vm/vm.h common.h ./chunk/chunk.h ./value/value.h ./debug/debug.h
 	@echo "compiling vm file"
 	@gcc -c ./vm/vm.c
 
