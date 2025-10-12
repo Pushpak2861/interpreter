@@ -6,6 +6,11 @@
 #include "../value/value.h"
 typedef enum{
     OP_CONSTANT,
+    OP_ADD,
+    OP_SUBTRACT,
+    OP_DIVIDE,
+    OP_MULTIPLY,
+    OP_NEGATE,
     OP_RETURN,
 }OpCode;
 

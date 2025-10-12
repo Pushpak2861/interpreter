@@ -23,9 +23,19 @@ Value pop(){
 }
 
 static InterpretResult run(){
+    // macros are used when single expression or statement is needed
     #define READ_BYTE() (*vm.ip++) //vm.ip holds the address *vm.ip gets the address similar to vm.ip[0] but once returned the value
     //inorder to increment the chunk.code existing inside vm.ip we use *vm.ip++
     #define READ_CONSTANT() (vm.chunk->constants.value[READ_BYTE()])
+    // use paranthesis () when there are statements in macros like above one
+    //do not use when using statements or loops
+    #define BINARY_OP(op)\
+        do{\
+            Value b = pop();\
+            Value a = pop();\
+            push(a op b);\
+        }while(false) // loop runs exactly once when while(false) in do while loop
+
 
     for(;;){
         #ifdef DEBUG_TRACE_EXECUTION
@@ -49,6 +59,15 @@ static InterpretResult run(){
                 push(constant);
                 break;
             }
+
+            case(OP_ADD): BINARY_OP(+); break;
+            case(OP_SUBTRACT): BINARY_OP(-); break;
+            case(OP_DIVIDE): BINARY_OP(/); break;
+            case(OP_MULTIPLY):BINARY_OP(*);break;
+
+            case(OP_NEGATE):
+                push(-pop());
+                break;
             case(OP_RETURN):{
                 printValue(pop());
                 printf("\n");
@@ -58,6 +77,7 @@ static InterpretResult run(){
     }
     #undef READ_CONSTANT
     #undef READ_BYTE
+    #undef BINARY_OP
     
 }
 
